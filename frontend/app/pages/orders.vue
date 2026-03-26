@@ -22,7 +22,14 @@
             <h3 class="order-id">Order #{{ order.id }}</h3>
             <p class="order-date">{{ formatDate(order.created_at) }}</p>
           </div>
-          <span :class="['payment-badge', order.payment_method === 'credit_card' ? 'card-badge' : 'cash-badge']">
+          <span
+            :class="[
+              'payment-badge',
+              order.payment_method === 'credit_card'
+                ? 'card-badge'
+                : 'cash-badge',
+            ]"
+          >
             {{ formatPaymentMethod(order.payment_method) }}
           </span>
         </div>
@@ -59,8 +66,8 @@ const formatDate = (dateString) =>
   });
 
 const formatPaymentMethod = (method) => {
-  if (method === 'credit_card' || method === 'stripe') return '💳 Credit Card';
-  if (method === 'cash') return '💵 Cash on Delivery';
+  if (method === "credit_card" || method === "stripe") return "💳 Credit Card";
+  if (method === "cash") return "💵 Cash on Delivery";
   return method;
 };
 

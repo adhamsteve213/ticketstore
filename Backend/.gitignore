@@ -1,0 +1,5 @@
+venv/
+Backend/app/__pycache__/
+Backend/app/migrations/
+Backend/project/__pycache__/
+Backend/project/settings.py
